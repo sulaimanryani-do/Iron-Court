@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x2="0.88" y2="1"><stop stop-color="#fff5c3"/><stop offset=".39" stop-color="#ffc669"/><stop offset=".68" stop-color="#ad5520"/><stop offset=".86" stop-color="#ffce78"/><stop offset="1" stop-color="#ffe4a8"/></linearGradient>
+ <linearGradient id="steel" x2=".95" y2=".21"><stop stop-color="#8ba1b7"/><stop offset=".26" stop-color="#fff6da"/><stop offset=".54" stop-color="#edbc74"/><stop offset=".55" stop-color="#b87436"/><stop offset="1" stop-color="#532919"/></linearGradient>
+ <linearGradient id="fire" x2=".1" y2="1"><stop stop-color="#ff7641"/><stop offset=".43" stop-color="#d63120"/><stop offset="1" stop-color="#6c1317"/></linearGradient>
+</defs>
+<path fill="#06121e" stroke="#06121e" stroke-width="14" stroke-linejoin="round" d="M37 78L133 72L256 16L379 72L475 78L459 295Q444 402 256 494Q68 402 53 295Z"/>
+<path fill="url(#gold)" d="M30 66L128 60L256 8L384 60L482 66L466 296Q450 408 256 502Q62 408 46 296Z"/>
+<path fill="#101e2c" d="M53 88L153 77L256 33L359 77L459 88L443 293Q423 397 256 479Q89 397 69 293Z"/>
+<path fill="#07101d" d="M256 33L359 77L459 88L443 293Q423 397 256 479Z"/>
+<path fill="url(#fire)" d="M89 151L106 73Q256 -58 406 73L423 151L375 172Q256 61 137 172Z"/>
+<path fill="#871623" d="M122 59L168 94L152 42L201 80L214 25L230 74L256 16L282 74L298 25L311 80L360 42L344 94L390 59L367 129Q256 54 145 129Z"/>
+<path fill="#080f18" d="M99 236Q108 107 256 84Q404 107 413 236L396 349L256 452L116 349Z"/>
+<path fill="url(#steel)" d="M120 210Q136 124 228 115L233 213L256 241L279 213L284 115Q376 124 392 210L256 261Z"/>
+<path fill="url(#gold)" d="M238 112L256 82L274 112L268 219L256 236L244 219Z"/>
+<path fill="url(#gold)" d="M90 204L256 257L422 204L394 246L285 285L274 373L256 405L238 373L227 285L118 246Z"/>
+<path fill="#fff3d4" d="M90 204L256 257L422 204L393 225L256 268L119 225Z"/>
+<path fill="url(#steel)" d="M121 265L155 299L211 312L215 430L134 351ZM391 265L357 299L301 312L297 430L378 351Z"/>
+<path fill="#080f18" d="M152 322L161 329L174 374L159 361ZM176 333L186 337L196 394L182 382ZM360 322L351 329L338 374L353 361ZM336 333L326 337L316 394L330 382Z"/>
+<path fill="#fcb865" d="M256 420L268 436L256 452L244 436Z"/>
+</svg>

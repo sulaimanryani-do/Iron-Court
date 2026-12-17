@@ -1,102 +1,59 @@
 <div align="center">
 
-# IRON COURT
+**English**　·　[Español](docs/README.es.md)　·　[Nederlands](docs/README.nl.md)　·　[العربية](docs/README.ar.md)
 
-**A 3D melee arena for 2–6 players** · Windows x64 · Playtest V11
+<img src="game/branding/iron-court.png" width="100" alt="Iron Court">
 
-### [↓ Download Iron Court for Windows](https://github.com/sulaimanryani-do/Iron-Court/releases/latest/download/Iron-Court.exe)
+# Iron Court
 
-One file · 126 MB · No installer or account required
+**A 3D melee arena for 2–6 players**
 
-[كيفاش تلعب](#اللعب-مع-صحابك) · [Multiplayer](#play-together) · [Controls](#controls) · [Release notes](https://github.com/sulaimanryani-do/Iron-Court/releases/latest)
+### [Download Iron Court for Windows x64](https://github.com/sulaimanryani-do/Iron-Court/releases/latest/download/Iron-Court.exe)
 
-![The six playable fighters on the Iron Court main menu](docs/home.png)
+One executable · No installation or account required · Playtest V12
+
+![The six warriors in Iron Court](docs/home.png)
 
 </div>
 
-Pick a warrior, read your opponent's stance and survive the round. In **Free for all**, the last fighter standing wins. In **Teams**, the last side standing wins. Try a duel, three pairs, a 3v3 or a five-on-one challenge. Each champion carries a different weapon. Everyone starts with the same health and stamina.
+Pick one of six warriors and survive the round. In **Free for all**, the last fighter standing wins. In **Teams**, the last side standing wins. Play a duel, three pairs, a 3v3 or even a five-on-one challenge. Everyone starts with 100 health and 100 stamina. Each weapon has its own reach, speed and damage.
 
-## اللعب مع صحابك
+## Play with friends
 
-[حمّل اللعبة لويندوز من هنا](https://github.com/sulaimanryani-do/Iron-Court/releases/latest/download/Iron-Court.exe) وشغّل **Iron-Court.exe** بوحدو. شوف واش **V11** باينة فوق على اليمين عندكم كاملين.
+1. Run **Iron-Court.exe**. Everyone should see **V12** in the top-right corner. Choose a nickname.
+2. The host selects **Play → Create room → Copy invite** and sends the code privately.
+3. Friends select **Play → Join with code** and enter eight characters. Uppercase and the hyphen are optional.
+4. Choose a free warrior or let the host enable a random draw. The host chooses the arena and teams, then selects **Start match**.
 
-1. اللي غادي يفتح الغرفة يختار **Play** ثم **Create room**. يضغط **Copy invite** ويصيفط الكود لصحابو فالخاص.
-2. صحابو يختارو **Play** ثم **Join with code** ويدخلو الكود ديال 8 حروف وأرقام. تقدر تكتبو بلا شرطة وبالحروف الصغيرة.
-3. كل واحد يختار محارب. المضيف يختار الماب والفرق ويضغط **Start match**. خاصو يبقى متصل طول الماتش.
+For offline play, choose **Play → Play with bots**. Bots notice repeated light strikes, time their guards and sometimes dodge. Kick a raised guard and follow with a quick strike.
 
-اللوبي كيحتاج الإنترنت. إلا بان **LAN** فالماتش، راه الحركة كتدوز مباشرة فالشبكة المحلية. تقدر حتى تلعب بوحدك مع البوتات عبر **Play with bots**.
+## A different arena layout every round
 
-## Play together
+Pick one of six arenas. The host generates a shared pattern of starting positions and floor tiles for each round. Everyone starts equally far from the center. Stamina recovers naturally between actions anywhere in the arena.
 
-Run [Iron-Court.exe](https://github.com/sulaimanryani-do/Iron-Court/releases/latest/download/Iron-Court.exe) directly. Check that everyone sees **V11** in the top-right corner. This is an unsigned Windows playtest build.
-
-| Host | Friends |
-| --- | --- |
-| Select **Play → Create room**. | Select **Play → Join with code**. |
-| Use **Copy invite** to send the code privately. | Enter the eight characters with or without the hyphen. Letter case is optional. |
-| Set the arena and sides, then **Start match**. | Pick an available champion or let the host enable a random draw. |
-
-The host runs combat and must stay connected. One person can practice offline or add bots. Use a nickname and keep the code private. Create a fresh room if the host leaves.
-
-| Frosthold | Palm Souk |
-| --- | --- |
-| ![Frosthold lobby showing all four players](docs/frosthold.png) | ![Palm Souk lobby with a clear foreground](docs/palm-souk.png) |
-
-### Connection and latency
-
-The lobby uses public test relays over secure WebSockets. Players need at least one reachable relay in common. Public relays can become slow or unavailable. The client retries lost invitations, switches routes and tries to restore the same seat after a brief disconnect.
-
-When both players share a network, the game tries direct UDP for movement and match snapshots after admission. **LAN** next to the latency reading indicates that the local path is active. The game falls back to the relay if that path stops responding. No manual IP address or port forwarding is required.
-
-The guest simulates movement, guards, dodges and attack animations immediately. The host resolves hits, health and victory. High latency can still delay a confirmed hit. If a room times out, check the version and the code, keep the host online and try a different network to isolate a connection problem.
+<img src="docs/layout-a.png" alt="First starting formation in Sun Court" width="49%"> <img src="docs/layout-b.png" alt="A new formation in the same arena" width="49%">
 
 ## Controls
-
-<a href="docs/poster-in-engine.png"><img align="right" width="220" src="docs/poster-in-engine.png" alt="The actual six Iron Court characters posed in Sun Court"></a>
 
 | Action | Default |
 | --- | --- |
 | Move | W A S D |
-| Quick / heavy strike | Left mouse / E |
-| Block / parry | Hold / time F or right mouse |
+| Light / heavy strike | Left click / E |
+| Block / parry | Hold F or right click / time it just before impact |
 | Dodge / leap | Space / Shift |
-| Break guard with a kick | Q |
-| Switch target or spectator | Tab |
-| Text chat / warrior calls | Enter / Y then 1–6 |
-| Cycle microphone mode / push to talk | M / hold V |
+| Kick to break a guard | Q |
+| Change target or spectator view | Tab |
+| Text chat / voice lines | Enter / Y then 1–6 |
+| Microphone mode / push to talk | M / hold V |
 
-Kick a guarding opponent, then follow with a quick strike. The microphone starts **off**. Settings include remappable combat controls and separate levels for music, effects, emotes and voice chat. The interface supports English, Arabic, Spanish, French, Catalan and Chinese.
+The microphone starts off. **Settings** lets you remap combat controls and adjust overall volume, music, effects, emotes and voice chat. The interface supports English, Arabic, Spanish, French, Catalan and Chinese.
 
-<br clear="right">
+## Online play
 
-![Guest view of an online duel in Sun Court](docs/duel.png)
+The host runs the match and must stay connected. The lobby needs internet and a shared public test relay. **LAN** means the game has found a direct local path for movement. No IP address or port setup is needed. A slow relay can still delay hits. If you lose the room, check the version and create a fresh code. Use a nickname and keep private information out of chat.
 
-<details>
-<summary>Build and test with Godot</summary>
+---
 
-Open [game/project.godot](game/project.godot) in Godot 4.7.2 and run the main scene. With matching Windows export templates installed, run these commands from the repository root.
+[Playtest notes](https://github.com/sulaimanryani-do/Iron-Court/releases/latest) · [How we built and tested the game](docs/development.md) · [In-game poster](docs/poster-in-engine.png) · [Game engine](game/godot-license.txt) · [Third-party notices](game/COPYRIGHT.txt) · [Voice credits](game/VOICE-CREDITS.txt)
 
-```sh
-godot --headless --path game --import
-godot --headless --path game --script res://checks.gd
-godot --headless --path game --script res://match_tests.gd
-godot --headless --path game --script res://lagcheck.gd
-godot --headless --path game -- --matchcheck
-godot --headless --path game --export-release "Windows Desktop" ../Iron-Court.exe
-```
-
-Optional network checks use synthetic players. Run these only when you want to contact the public relays. The LAN probe also sends a local discovery packet.
-
-```sh
-godot --headless --path game --script res://match_tests.gd -- --relay-check --six
-godot --headless --path game --script res://transport_test.gd -- --probe --remote
-godot --headless --path game --script res://transport_test.gd -- --probe --lan
-```
-
-</details>
-
-## Credits
-
-[In-engine poster](docs/poster-in-engine.png) · [Illustrated poster](docs/poster.png) · [Godot license](game/godot-license.txt) · [Third-party notices](game/COPYRIGHT.txt) · [Voice models and attribution](game/VOICE-CREDITS.txt)
-
-The screenshots and the [main poster](docs/poster.gd) use the actual game models in Godot. The illustrated poster was generated using the in-game lineup as a reference. Character voices were synthesized offline with Piper. This build is for non-commercial playtesting.
+Unsigned Windows build for non-commercial playtesting. The playable characters and arena images come from Godot. Piper generated the voices offline.

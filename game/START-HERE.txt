@@ -1,12 +1,12 @@
-IRON COURT   •   Windows x64   •   Playtest 11
+IRON COURT   •   Windows x64   •   Playtest 12
 
-شغّل Iron-Court.exe بوحدو. شوف V11 فوق على اليمين عند الجميع. استعمل كود جديد.
+شغّل Iron-Court.exe بوحدو. شوف V12 فوق على اليمين عند الجميع. استعمل كود جديد.
 افتح Play ثم Create room. تسنّى حتى يبان رمز من 8 حروف وأرقام. تقدر تصيفطو بزر Copy invite.
 صحابك يدخلو لـ Play ثم Join with code، يكتبو الكود بالحروف الكبيرة أو الصغيرة، بالشرطة أو بلا بيها، ثم Join room.
 اللعبة كتجرب جوج وسطاء وتعاود الاتصال تلقائياً. ملي كتكونو فنفس الشبكة غادي تحاول تدوز الحركة مباشرة بيناتكم. ملي تشوف LAN حدّ مدة الاستجابة راه هاد المسار خدام.
 باش تسمع نداء المعركة اختار المحارب العربي أو الفارس الإنجليزي واضغط Y ثم 6.
 
-Run Iron-Court.exe on Windows x64. No installation or separate data pack is needed. All players should see V11 on the main menu. Use Play, Create room and send the eight-character code privately to friends. Guests choose Play, Join with code and Join room. The hyphen and letter case are optional. The host must stay connected. The lobby needs internet. LAN indicates direct local gameplay traffic. Temporary interruptions trigger automatic retries.
+Run Iron-Court.exe on Windows x64. No installation or separate data pack is needed. All players should see V12 on the main menu. Use Play, Create room and send the eight-character code privately to friends. Guests choose Play, Join with code and Join room. The hyphen and letter case are optional. The host must stay connected. The lobby needs internet. LAN indicates direct local gameplay traffic. Temporary interruptions trigger automatic retries.
 
 من Settings اضغط على Language باش تدور بين الإنجليزية والعربية والإسبانية والفرنسية والكاتالانية والصينية.
 التحكم والصوت واللغة كيتحفظو محلياً. احفظ اسم مستعار.
@@ -37,5 +37,7 @@ Settings ثم اضغط على الزر اللي باغي تبدل. أزرار ا
 هادي نسخة تجريبية خاصة بالأصدقاء. صاحب الغرفة هو اللي كيستضيف الماتش وخصو يبقى متصل. ملي يسد اللعبة كتسد الغرفة.
 اللعبة كتجرب وسيطين عموميين عبر WebSocket باستعمال TLS. كتستعمل EMQX على 8084 وHiveMQ على 8884. الخدمات العمومية تقدر تتقطع أو تتأخر. رمز الغرفة قصير ومؤقت، شاركو غير مع صحابك. تفادى المعلومات الخاصة فالدردشة والصوت.
 
-Iron Court is a prototype for private playtests among friends. Extract the entire folder and open IronCourt.exe. Go to Play, choose a nickname and create a room. Send the private room code to friends. The host must stay connected. Public test relays have no uptime guarantee. M cycles voice modes, V is push-to-talk, Enter opens chat and Y opens translated calls. Voice starts off.
+فكل جولة كتبدل بلاصة البداية. الطاقة كترجع ملي كترتاح فأي بلاصة. بدّل التوقيت واستعمل الركلة إلا رفع الخصم الدرع.
+
+Spawn points change each round. Stamina recovers naturally between actions anywhere in the arena. Bots react to repeated light attacks. Vary your timing and kick when a guard goes up. Public test relays have no uptime guarantee. M cycles voice modes, V is push-to-talk, Enter opens chat and Y opens translated calls. Voice starts off.
 Engine and voice credits are included. Voices were generated offline using Piper. No extra software is needed.
