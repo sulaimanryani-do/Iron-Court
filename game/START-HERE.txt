@@ -1,0 +1,41 @@
+IRON COURT   •   Windows x64   •   Playtest 11
+
+شغّل Iron-Court.exe بوحدو. شوف V11 فوق على اليمين عند الجميع. استعمل كود جديد.
+افتح Play ثم Create room. تسنّى حتى يبان رمز من 8 حروف وأرقام. تقدر تصيفطو بزر Copy invite.
+صحابك يدخلو لـ Play ثم Join with code، يكتبو الكود بالحروف الكبيرة أو الصغيرة، بالشرطة أو بلا بيها، ثم Join room.
+اللعبة كتجرب جوج وسطاء وتعاود الاتصال تلقائياً. ملي كتكونو فنفس الشبكة غادي تحاول تدوز الحركة مباشرة بيناتكم. ملي تشوف LAN حدّ مدة الاستجابة راه هاد المسار خدام.
+باش تسمع نداء المعركة اختار المحارب العربي أو الفارس الإنجليزي واضغط Y ثم 6.
+
+Run Iron-Court.exe on Windows x64. No installation or separate data pack is needed. All players should see V11 on the main menu. Use Play, Create room and send the eight-character code privately to friends. Guests choose Play, Join with code and Join room. The hyphen and letter case are optional. The host must stay connected. The lobby needs internet. LAN indicates direct local gameplay traffic. Temporary interruptions trigger automatic retries.
+
+من Settings اضغط على Language باش تدور بين الإنجليزية والعربية والإسبانية والفرنسية والكاتالانية والصينية.
+التحكم والصوت واللغة كيتحفظو محلياً. احفظ اسم مستعار.
+
+باش تلعب مع صحابك
+1. اختار Play، كتب اسمك ثم Create room. تسنّى حتى يبان الرمز.
+2. اضغط Copy invite وصيفط الرمز كامل غير لصحابك. كل واحد يفتح Play ثم Join with code ثم Paste ثم Join room.
+3. اختارو Choose your champion. علامة الصح كتعني أن المحارب محجوز. Release كيطلقو. تبديل المحارب مع لاعب مازال ما حجزش ممكن. Random عند المضيف كيوزع محارب مختلف على كل واحد بالقرعة عند بداية الماتش.
+4. المضيف يضغط على تصويرة الساحة للاختيار. يقدر يزيد أو ينقص لاعبين آليين. المكان المتاح للناس كيتحسب حتى مع البوتات.
+5. فـ Teams اختار جوج ولا ثلاثة مجموعات ثم بدّل اللون من تحت أي لاعب حتى توصلو للتوزيع المناسب. الضيف يقدر يبدّل الفريق ديالو. خاص على الأقل جوج جهات مختلفة.
+6. Start match. اللي بقى واقف أو الفريق ديالو كيربح. النتيجة كتعرض الفريق كامل والإقصاءات والضرر. المضيف يقدر يرجع للغرفة من النتيجة.
+7. بلا إنترنت اختار Play with bots، أو Practice & timing للتدريب.
+
+التواصل
+Enter كيفتح الدردشة، ثم Enter للإرسال. Esc للإلغاء. النص المكتوب كيبقى باللغة اللي تكتب بها. شات الغرفة كيتمسح عند بداية الماتش.
+Y ثم رقم من 1 حتى 6 كيشغل نداء بصوت المحارب، وكل جهاز كيعرض الترجمة باللغة المختارة ديالو.
+الميكروفون كيبدأ مطفي. زر الميكرو فالغرفة أو M فالماتش كيدور بين إغلاق، الضغط على V للكلام، وميكرو مفتوح. ما تكلمش بمعلومات خاصة. الميكرو كيوقف وقت الخروج من الغرفة أو ملي اللعبة تفقد التركيز. خص ميكرو خدام وصلاحية Windows. استعمل سماعات لتفادي الصدى.
+النداءات أصوات مركبة للتجربة. اللغات هي اللاتينية والآيسلندية والفارسية والإنجليزية والعربية واليونانية، كتقريب فني.
+
+القتال
+W A S D للتحرك • الزر اليسر ضربة خفيفة • E ضربة ثقيلة • Q ركلة كتكسر الدفاع
+F أو الزر اليمين للصد. ضغط بين 33 و217 ميلي ثانية قبل التلامس للباري. الاستمرار كيدافع حتى تفرغ الستامينا.
+Space تفادي • Shift قفزة • Tab تغيير الهدف أو المتابعة بعد الإقصاء • Esc قائمة الخروج
+كل واحد كيبدا بصحة 100 وطاقة 100. كيتبدل المدى والسرعة والضرر حسب السلاح.
+Settings ثم اضغط على الزر اللي باغي تبدل. أزرار الدردشة والميكرو وEsc مخصصة للنظام.
+
+تنبيه على الأونلاين
+هادي نسخة تجريبية خاصة بالأصدقاء. صاحب الغرفة هو اللي كيستضيف الماتش وخصو يبقى متصل. ملي يسد اللعبة كتسد الغرفة.
+اللعبة كتجرب وسيطين عموميين عبر WebSocket باستعمال TLS. كتستعمل EMQX على 8084 وHiveMQ على 8884. الخدمات العمومية تقدر تتقطع أو تتأخر. رمز الغرفة قصير ومؤقت، شاركو غير مع صحابك. تفادى المعلومات الخاصة فالدردشة والصوت.
+
+Iron Court is a prototype for private playtests among friends. Extract the entire folder and open IronCourt.exe. Go to Play, choose a nickname and create a room. Send the private room code to friends. The host must stay connected. Public test relays have no uptime guarantee. M cycles voice modes, V is push-to-talk, Enter opens chat and Y opens translated calls. Voice starts off.
+Engine and voice credits are included. Voices were generated offline using Piper. No extra software is needed.

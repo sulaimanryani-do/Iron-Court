@@ -1,0 +1,113 @@
+Iron Court   /   Playtest 11   /   Character voice credits
+
+Synthetic performances rendered offline using Piper. The 36 calls, 12 hit responses and two extended rallies were edited for timing, pitch, dynamics and ambience. The Roman character uses Latin approximated with an Italian voice. The Viking uses Icelandic. The English speaker uses northern_english_male from OpenSLR 83. The Greek voice uses JOY by Chara Kaltsou. The other model sources are listed below.
+
+This build is for non-commercial playtesting. The Greek source is marked CC BY-NC 4.0. Review the model and dataset terms before wider distribution or commercial use. Source notes follow.
+Model sources https://huggingface.co/rhasspy/piper-voices/tree/main
+English CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Greek CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+ar_JO-kareem-medium.card
+# Model card for kareem (medium)
+
+* Language: ar_JO (Arabic, Jordan)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://github.com/AliMokhammad/arabicttstrain/
+* License: See URL
+
+## Training
+
+Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+el_GR-joy-medium.card
+# Model card for JOY (medium)
+
+* Language: el_GR (Greek, Greece)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22050 Hz
+
+## Dataset
+
+* License: CC BY-NC 4.0
+* Speaker: Chara Kaltsou
+
+## Training
+
+Trained with piper-train on 3,216 human voice recordings by a native Greek speaker.
+Base checkpoint: rhasspy/piper-checkpoints el_GR rapunzelina medium.
+en_GB-northern_english_male-medium.card
+# Model card for northern_english_male (medium)
+
+* Language: en_GB (English, Great Britain)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: http://www.openslr.org/83/
+* License: CC-BY-SA 4.0 International
+
+## Training
+
+Finetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.
+
+Default inference settings are noise_scale 0.5 and noise_w 0.333.
+
+Requires Piper 1.5 or higher.
+fa_IR-ganji-medium.card
+# Model card for ganji (medium)
+
+* Language: fa_IR (Persian, Iran)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: https://tts.datacula.com/
+* License: CC0
+
+## Training
+
+Finetuned from fa_IR Amir voice (medium quality).
+is_IS-steinn-medium.card
+# Model card for steinn (medium)
+
+* Language: is_IS (Icelandic, Iceland)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+## Dataset
+
+* URL: http://hdl.handle.net/20.500.12537/104
+* License: See URL
+
+## Training
+
+Trained from scratch.
+it_IT-riccardo-x_low.card
+# Model card for riccardo (x_low)
+
+* Language: it_IT (Italian, Italy)
+* Speakers: 1
+* Quality: x_low
+* Samplerate: 16,000Hz
+
+## Dataset
+
+* URL: https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/
+* License: See URL
+
+## Training
+
+Trained from scratch.
