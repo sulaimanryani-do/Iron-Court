@@ -196,7 +196,7 @@ func menu():
 	ribbon(196,99,172)
 	ribbon(1072,99,172)
 	txt("I R O N   C O U R T",332,37,776,117,63,GOLD,true)
-	txt("V11",1347,20,66,34,16,"c3a97a")
+	txt("V12",1347,20,66,34,16,"c3a97a")
 	for i in 6:
 		txt(Model.CULTURE[i],40+i*227,606,224,54,23,GOLD,true)
 		hotspot(40+i*227,162,224,488,open_hero.bind(i),trc(GEAR[i]))
@@ -648,6 +648,7 @@ func start_intro():
 	hot_menu=false
 	if room.role!="offline":radio.silence()
 	change_arena(current.board)
+	arena.layout_floor(current.layout_seed)
 	clear("Entry")
 	need_draw=false
 	action_code=0
@@ -748,6 +749,8 @@ func start_round():
 	writing=false
 	hot_menu=false
 	clear("Match")
+	change_arena(current.board)
+	arena.layout_floor(current.layout_seed)
 	current.timer=maxf(current.timer,0)
 	lock_angle=0
 	last_hit=0
@@ -867,8 +870,8 @@ func result():
 		var winner=current.roster[idx]
 		title=(trc(HOUSES[winner.side]) if current.teams else winner.tag)+"   /   "+trc("Victory")
 		var winners=[]
-		for i in current.roster.size():
-			if i==idx or (current.teams and current.roster[i].side==winner.side):winners.append(i)
+		var outcome=room.confirmed_result if room.role=="guest" and room.confirmed_result else current.match_result()
+		for seat in outcome.winners:winners.append(current.index_for(seat))
 		for j in winners.size():
 			var i=winners[j]
 			var f=current.fighters[i]

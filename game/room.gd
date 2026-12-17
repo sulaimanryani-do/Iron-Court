@@ -2,7 +2,8 @@ extends RefCounted
 ## Game host owns simulation. The optional loopback listener is for tests only.
 const Battle=preload("res://battle.gd")
 const Link=preload("res://routes.gd")
-const PROTOCOL=8
+const PROTOCOL=9
+var confirmed_result={}
 var motion=preload("res://net_motion.gd").new()
 var local_path
 var snapshot_no=0
@@ -74,7 +75,7 @@ func join(phrase,tag,skin,test_only=false):
 		client=socket()
 		if client.connect_to_url("ws://127.0.0.1:"+bits[0].trim_prefix("loop-")+"/court")!=OK:return "Could not connect to room"
 		return ""
-	if code.begins_with("ic4-") or code.begins_with("ic5-"):return "Old invite. Everyone needs V11."
+	if code.begins_with("ic4-") or code.begins_with("ic5-"):return "Old invite. Everyone needs V12."
 	passcode=Link.clean(phrase)
 	if not passcode:return "Enter the 8-character code."
 	code=Link.pretty(passcode)
@@ -132,7 +133,7 @@ func deliver(payload):
 	var frame=["msg",serial,channel(),payload]
 	if outbox.size()>=64:outbox.erase(outbox.keys().front())
 	outbox[serial]={"targets":targets,"frame":frame,"next":age+0.42,"expires":age+5.0}
-	link.publish("host" if role=="guest" else "*",frame)
+	link.publish_redundant("host" if role=="guest" else "*",frame)
 func resend():
 	for id in outbox.keys():
 		var item=outbox[id]
@@ -140,7 +141,7 @@ func resend():
 			outbox.erase(id)
 		elif age>=item.next:
 			item.next=age+0.58
-			for token in item.targets:link.publish(token,item.frame)
+			for token in item.targets:link.publish_redundant(token,item.frame)
 func read_message(token,p):
 	if p[0]=="ack":
 		if p.size()==2 and integer(p[1]) and outbox.has(int(p[1])):
@@ -150,7 +151,7 @@ func read_message(token,p):
 	if p.size()!=4 or not integer(p[1]) or p[2]!=channel() or p[3] is not Array or p[3].is_empty():return []
 	if p[3][0] not in ["talk","c"]:return []
 	var id=int(p[1])
-	link.publish(token,["ack",id])
+	link.publish_redundant(token,["ack",id])
 	if not delivered.has(token):delivered[token]=[]
 	var log_ids=delivered[token]
 	if id in log_ids:return []
@@ -196,7 +197,9 @@ func poll_relay():
 				sim.leave(c.slot)
 				sync_room()
 func guest_message(p,path):
-	if link.selected>=0 and link.selected!=path:return
+	# Results, snapshots and reliable messages can arrive on the standby path.
+	# Only the selected service controls admission, ping and disconnection.
+	if link.selected>=0 and link.selected!=path and p[0] not in ["s","msg","ack"]:return
 	if p[0]=="bye":
 		abort("Room closed, unavailable or full.")
 		return
@@ -252,7 +255,7 @@ func host_message(token,item,path):
 		link.send_on(path,token,["p",item[1]])
 		if item[2]!=channel() or item[3]!=revision:link.send_on(path,token,room_packet())
 		return
-	if link.via.get(token,-1)!=path:return
+	if link.via.get(token,-1)!=path and item[0] not in ["msg","ack","i"]:return
 	if item[0]=="bye":c.time=-100
 	else:
 		var msg=read_message(token,item)
@@ -287,7 +290,7 @@ func broadcast(p):
 	for c in people:
 		if c.slot>=0:send(c.w,p)
 func room_packet():
-	return ["r",sim.roster,sim.teams,sim.board,sim.round_no,sim.state!="lobby",sim.shuffle,revision]
+	return ["r",sim.roster,sim.teams,sim.board,sim.round_no,sim.state!="lobby",sim.shuffle,revision,sim.layout_seed]
 func sync_room():
 	if role=="host":
 		revision+=1
@@ -321,21 +324,33 @@ func feed(axis,guard,code_in=0):
 		var packet=motion.input(sim,axis,guard,code_in,delay<=0)
 		if packet:
 			delay=(0.0332 if direct() else 0.0499) if (axis.length_squared()>0.0 or guard or motion.action) else 0.1499
-			if not direct() or not local_path.send_frame("host",packet,sim.round_no):send(client,packet)
+			if not direct() or not local_path.send_frame("host",packet,sim.round_no):
+				if link and code_in!=0:link.publish_redundant("host",packet)
+				else:send(client,packet)
 	else:sim.command(slot,axis,guard,code_in)
 func publish_snapshot():
 	snapshot_no+=1
 	var packet=sim.pack_state()
 	packet.append(sim.round_no)
 	packet.append(snapshot_no)
-	if not link or not local_path or sim.state!="fight":
+	# Deliver the authoritative result repeatedly until the host resets the room.
+	if sim.state=="result":packet.append(sim.match_result())
+	if not link:
 		broadcast(packet)
+		return
+	if sim.state!="fight":
+		if people:link.publish_redundant("*",packet)
 		return
 	var required={}
 	for c in people:
-		if not local_path.send_frame(c.w,packet,sim.round_no):
+		if not local_path or not local_path.send_frame(c.w,packet,sim.round_no):
 			required[link.via.get(c.w,-1)]=true
-	for path in required:link.send_on(path,"*",packet)
+	if required.is_empty():return
+	# One standby update per four host ticks covers stalls without duplicating
+	# the entire stream or adding relay traffic to a fully local fight.
+	if snapshot_no%4==0:link.publish_redundant("*",packet)
+	else:
+		for path in required:link.send_on(path,"*",packet)
 func update(d):
 	if closed:return
 	age+=d
@@ -449,7 +464,8 @@ func poll_guest():
 			note=client.get_close_reason()
 		abort(note)
 func accept_room(p):
-	if p.size()!=8 or not integer(p[7]) or p[6] is not bool or p[1] is not Array or p[1].size()>6 or p[2] is not bool or not integer(p[3]) or not integer(p[4]) or p[5] is not bool:return false
+	if p.size()!=9 or not integer(p[7]) or p[6] is not bool or p[1] is not Array or p[1].size()>6 or p[2] is not bool or not integer(p[3]) or not integer(p[4]) or p[5] is not bool:return false
+	if not integer(p[8]) or p[8]!=int(p[8]) or (p[5] and p[8]<1):return false
 	if joined and int(p[7])<revision:return true
 	var seen=[]
 	var rows=[]
@@ -465,8 +481,13 @@ func accept_room(p):
 	sim.board=clampi(int(p[3]),0,5)
 	if sim.index_for(slot)<0:return false
 	if p[5]:
-		if sim.state=="lobby" and not sim.begin_round():return false
+		if sim.state=="lobby" or sim.round_no!=int(p[4]):
+			sim.state="lobby"
+			sim.round_no=int(p[4])-1
+			confirmed_result={}
+			if not sim.begin_round(int(p[8])):return false
 	else:
+		confirmed_result={}
 		sim.state="lobby"
 		sim.fighters=[]
 	sim.round_no=int(p[4])
@@ -484,10 +505,20 @@ func server_packet(p):
 		if not accept_room(p):
 			abort("Invalid room data")
 			return
-	elif p[0]=="s" and joined and p.size()==8 and integer(p[2]) and integer(p[3]) and integer(p[5]) and integer(p[7]):
+	elif p[0]=="s" and joined and p.size() in [8,9] and integer(p[2]) and integer(p[3]) and integer(p[5]) and integer(p[7]):
 		if sim.state=="lobby" or p[6]!=sim.round_no or p[7]<=last_snapshot:return
+		if p[1]=="result":
+			if p.size()!=9 or p[8] is not Dictionary or not p[8].has_all(["round","side","winners"]):return
+			if p[8].round!=sim.round_no or p[8].winners is not Array or p[8].winners.size()>6:return
 		last_snapshot=int(p[7])
 		sim.apply_state(p.slice(0,6))
+		if sim.state=="result" and p[1]=="result":
+			var expected=sim.match_result()
+			# JSON decodes numbers as floats. Compare seat values, not array types.
+			if expected.side!=p[8].side or expected.winners.size()!=p[8].winners.size():return
+			for j in expected.winners.size():
+				if not integer(p[8].winners[j]) or expected.winners[j]!=p[8].winners[j]:return
+			confirmed_result=expected
 		if sim.state=="fight":
 			if last_remote_time>0:longest_gap=maxf(longest_gap,age-last_remote_time)
 			last_remote_time=age

@@ -49,7 +49,7 @@ func main():
 		for i in teams.size():
 			sim.add(i,"Bot "+str(i),i,true)
 			sim.roster[i].side=teams[i]
-		check(sim.begin_round(),"start "+str(teams))
+		check(sim.begin_round(917+checks),"start "+str(teams))
 		check(sim.fighters.size()==teams.size(),"slots")
 		sim.tick(sim.INTRO*teams.size()+sim.GROUP+sim.COUNTDOWN+0.01)
 		for j in 10800:
@@ -133,7 +133,9 @@ func main():
 	check(host.sim.roster[host.sim.index_for(guests[0].slot)].side==4,"choose side")
 	check(host.start(),"host launch")
 	await tick(980 if internet else 680)
-	for g in guests:check(g.sim.state=="intro","intro replicated")
+	for g in guests:
+		check(g.sim.state=="intro","intro replicated")
+		check(g.sim.layout_seed==host.sim.layout_seed and g.sim.start_angle==host.sim.start_angle and g.sim.start_radius==host.sim.start_radius,"identical generated board")
 	host.sim.timer=host.sim.INTRO*host.sim.roster.size()+5
 	await tick(1250 if internet else 630)
 	guests[0].talk(0,"In game")
@@ -149,10 +151,12 @@ func main():
 	print("Actions on host ", observed.keys(), " / returned ",returned.keys())
 	for i in range(1,host.sim.fighters.size()):host.sim.fighters[i].hp=0
 	await tick(1300 if internet else 640)
-	for g in guests:check(g.sim.state=="result" and g.sim.champion==0,"result")
+	for g in guests:
+		check(g.sim.state=="result" and g.sim.champion==0,"result")
+		check(g.confirmed_result==host.sim.match_result(),"host result with winning seats")
 	host.back_to_room()
 	await tick(1100 if internet else 500)
-	for g in guests:check(g.sim.state=="lobby","return")
+	for g in guests:check(g.sim.state=="lobby" and g.confirmed_result.is_empty(),"return")
 	guests[0].stop()
 	await tick(1040 if internet else 540)
 	check(host.sim.roster.size()==guests.size(),"disconnect")

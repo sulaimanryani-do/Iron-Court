@@ -94,6 +94,9 @@ func request_seat(age,hello):
 			send_on(i,"host",hello)
 func send_on(idx,dst,body):
 	if ready(idx):paths[idx].socket.publish(dst,body)
+func publish_redundant(dst,body):
+	# Only for messages with an application-level sequence number.
+	for idx in paths.size():send_on(idx,dst,body)
 func publish(dst,body):
 	if not owner:
 		send_on(selected,"host",body)

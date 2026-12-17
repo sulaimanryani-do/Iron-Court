@@ -16,6 +16,18 @@ var board=0
 var round_no=0
 var message=""
 var random=RandomNumberGenerator.new()
+const Tactics=preload("res://tactics.gd")
+var layout_seed=0
+var start_angle=0.0
+var start_radius=0.0
+
+# Draw only from a shared round seed. Bot decision rolls use a separate stream.
+func generate_board(key):
+	layout_seed=key
+	var layout=RandomNumberGenerator.new()
+	layout.seed=key
+	start_angle=layout.randf_range(0,TAU)
+	start_radius=layout.randf_range(4.3,5.1)
 var trail=0
 func capacity():
 	return MAX_PLAYERS
@@ -90,7 +102,7 @@ func randomize_skins():
 	for p in roster:
 		p.skin=pool.pop_back()
 		p.taken=false
-func begin_round():
+func begin_round(key=0):
 	if roster.size()<2 or state!="lobby":return false
 	var order=[]
 	if teams:
@@ -102,7 +114,8 @@ func begin_round():
 		if groups.size()<2:return false
 		for team in groups:order.append_array(groups[team])
 	round_no+=1
-	random.seed=143+round_no*79
+	generate_board(key if key>0 else randi_range(1,999999999))
+	random.seed=layout_seed+round_no*79
 	fighters.clear()
 	state="intro"
 	timer=-BRIEF
@@ -113,9 +126,9 @@ func begin_round():
 	for i in roster.size():
 		var p=roster[i]
 		var f=actor(p.skin,1)
-		f.p=Vector2(0,4.37).rotated(TAU*i/roster.size())
-		if teams:
-			f.p=Vector2(0,4.87).rotated(TAU*order.find(i)/roster.size())
+		var seat=order.find(i) if teams else i
+		f.p=Vector2(0,start_radius).rotated(start_angle+TAU*seat/roster.size())
+		if p.bot:f.brain=Tactics.new()
 		f.face=-f.p.normalized()
 		f.axis=Vector2.ZERO
 		f.guard=false
@@ -190,22 +203,7 @@ func check_win():
 		if f.hp>0:f.motion=12
 	return true
 func bot_move(i,d):
-	var f=fighters[i]
-	var target=fighters[f.target]
-	var diff=target.p-f.p
-	var gap=diff.length()
-	f.wait-=d
-	f.guard=false
-	f.axis=diff.normalized()*0.84 if gap>1.565 else diff.normalized().orthogonal()*0.296*sin(clock*2.7+i)
-	if f.wait<=0 and f.lock==0:
-		if gap<2.8 and target.lock in CONTACT and not target.hit and random.randf()<0.167:
-			queue(i,6)
-			f.wait=0.55
-		elif gap<1.835:
-			var code=[7,7,8,7,9,6,8,5][random.randi_range(0,7)]
-			if target.lock==6:code=9
-			queue(i,code)
-			f.wait=random.randf_range(0.98,1.595)
+	fighters[i].brain.decide(self,i,d)
 func mark(f,s):
 	f.note=s
 	f.note_time=0.563
@@ -274,6 +272,14 @@ func tick(d):
 			elif label=="GUARD BREAK":mark(other,"GUARD BREAK")
 			elif label=="EVADED":mark(other,"DODGE")
 			elif label=="BLOCKED":mark(other,"BLOCK")
+func match_result():
+	if state!="result":return {}
+	var winners=[]
+	var side=roster[champion].side if teams and champion>=0 else -1
+	for i in roster.size():
+		if i==champion or (side>=0 and roster[i].side==side):
+			winners.append(roster[i].slot)
+	return {"round":round_no,"side":side,"winners":winners}
 func pack_state():
 	var frames=[]
 	for f in fighters:

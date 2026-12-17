@@ -17,7 +17,7 @@ func go():
             e.joined=true
             e.sim.add(0,"West",0)
             e.sim.add(1,"East",4)
-            e.sim.begin_round()
+            e.sim.begin_round(81)
             e.sim.timer=99
             e.sim.tick(1.0/60)
         g.role="guest"

@@ -23,7 +23,7 @@ func set_keys(key):
 	sign_key=("mac"+key).sha256_buffer()
 func open_room(key,owner,service=0,peer_id=""):
 	mine="host" if owner else (peer_id if peer_id else rng.generate_random_bytes(9).hex_encode())
-	var route="ironcourt/v8/"+("room"+key).sha256_text().left(40)
+	var route="ironcourt/v9/"+("room"+key).sha256_text().left(40)
 	read_channel=route+("/up" if owner else "/down")
 	write_channel=route+("/down" if owner else "/up")
 	set_keys(key)

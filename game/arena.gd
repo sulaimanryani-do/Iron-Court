@@ -21,6 +21,8 @@ var snow="e8f4fa"
 var gold
 var marble
 var rng=RandomNumberGenerator.new()
+var floor_mesh
+var floor_key=0
 func scene(id):
 	k=id
 	b=Brush.new(10599+k)
@@ -34,7 +36,8 @@ func scene(id):
 	base=["bc8756","73564a","d5b790","666366","b4784c","858899"][k]
 	trim=["fcdb87","d6d8d1","dbb258","d7b684","ffe9b2","ffd67c"][k]
 	flooring()
-	flush()
+	floor_mesh=b.build(self)
+	b=Brush.new(5211+k)
 	barrier()
 	flush()
 	match k:
@@ -60,6 +63,16 @@ func tile(r0,r1,a,d,y,col):
 	b.quad(Vector3(r0*sin(a),y,-r0*cos(a)),Vector3(r1*sin(a),y,-r1*cos(a)),Vector3(r1*sin(a+d),y,-r1*cos(a+d)),Vector3(r0*sin(a+d),y,-r0*cos(a+d)),col)
 func circle(r,w,c,y=0.01,n=104):
 	for i in n:tile(r-w/2,r+w/2,i*TAU/n,TAU/n,y,c)
+func layout_floor(round_key):
+	if floor_key==round_key:return
+	floor_key=round_key
+	if is_instance_valid(floor_mesh):floor_mesh.free()
+	rng.seed=round_key
+	b=Brush.new(round_key)
+	flooring()
+	floor_mesh=b.build(self)
+	floor_mesh.rotation.y=rr(0,TAU)
+	b=Brush.new(5211+k)
 func flooring():
 	b.lathe(-0.141,11.8,0.247,b.tint(base,0.61),1,96)
 	if k==1:
@@ -76,7 +89,7 @@ func flooring():
 					b.block(p.x,p.y,p.z,0.879,0.121,0.62,b.tint(base,rr(0.87,1.14),0.33))
 	else:
 		for j in 14:
-			var n=12+j*4
+			var n=12+j*4+(rng.randi_range(0,3)*2 if floor_key else 0)
 			for i in n:
 				var a=i*TAU/n
 				var g=0.0007 if k==0 else 0.0016
@@ -92,6 +105,7 @@ func flooring():
 		b.pop()
 		b.pop()
 	var n=[16,8,8,4,12,16][k]
+	if floor_key:n+=rng.randi_range(0,2)*2
 	for i in n:
 		radial(i*TAU/n,0)
 		b.push(Vector3(0,0.014,0),Vector3(PI/2,0,0))
