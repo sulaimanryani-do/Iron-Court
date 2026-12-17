@@ -52,7 +52,7 @@ The guest simulates movement, guards, dodges and attack animations immediately. 
 
 ## Controls
 
-<a href="docs/poster.png"><img align="right" width="220" src="docs/poster.png" alt="Iron Court illustrated poster"></a>
+<a href="docs/poster-in-engine.png"><img align="right" width="220" src="docs/poster-in-engine.png" alt="The actual six Iron Court characters posed in Sun Court"></a>
 
 | Action | Default |
 | --- | --- |
@@ -97,6 +97,6 @@ godot --headless --path game --script res://transport_test.gd -- --probe --lan
 
 ## Credits
 
-[Poster](docs/poster.png) · [Godot license](game/godot-license.txt) · [Third-party notices](game/COPYRIGHT.txt) · [Voice models and attribution](game/VOICE-CREDITS.txt)
+[In-engine poster](docs/poster-in-engine.png) · [Illustrated poster](docs/poster.png) · [Godot license](game/godot-license.txt) · [Third-party notices](game/COPYRIGHT.txt) · [Voice models and attribution](game/VOICE-CREDITS.txt)
 
-The screenshots show real game scenes. The illustrated poster was generated using the in-game lineup as a reference. Character voices were synthesized offline with Piper. This build is for non-commercial playtesting.
+The screenshots and the [main poster](docs/poster.gd) use the actual game models in Godot. The illustrated poster was generated using the in-game lineup as a reference. Character voices were synthesized offline with Piper. This build is for non-commercial playtesting.
