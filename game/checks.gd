@@ -21,6 +21,14 @@ func exchange(a,t,b):
 	d.resolve(1)
 	return d
 func _initialize():
+	for hero in 6:
+		for code in [7,8]:
+			var timing=Match.new()
+			var unit=timing.actor(hero,0)
+			timing.start(unit,code)
+			check(is_equal_approx(unit.duration,Match.action_duration(hero,code)),"armory duration")
+			check(is_equal_approx(timing.contact(unit),Match.hit_time(hero,code)),"armory impact")
+			check(unit.energy==100-Match.COST[code] and timing.contact(unit)<unit.duration,"armory cost and recovery")
 	for kind in [6,5,4]:
 		var sim=Match.new()
 		sim.begin(0,1)

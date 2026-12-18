@@ -56,11 +56,15 @@ func queue(i,code):
 	var f=fighters[i]
 	f.input=code
 	f.grace=BUFFER
+static func action_duration(weapon,code):
+	return LENGTH[code]/(SPEED[weapon] if code in [7,8] else 1.0)
+static func hit_time(weapon,code):
+	return CONTACT.get(code,0.0)/(SPEED[weapon] if code in [7,8] else 1.0)
 func start(f,code,direction=Vector2.ZERO):
 	f.rewarded=false
 	f.lock=code
 	f.age=0.0
-	f.duration=LENGTH[code]/(SPEED[f.id] if code in [7,8] else 1.0)
+	f.duration=action_duration(f.id,code)
 	f.hit=false
 	f.input=0
 	f.energy=maxf(0,f.energy-COST.get(code,0))
@@ -145,7 +149,7 @@ func move_actor(f,o,steer,hold,d):
 		f.motion=0 if f.velocity.length()<0.25 else (3 if absf(f.velocity.normalized().dot(f.face))<0.61 else (2 if f.velocity.length()>2.97 else 1))
 		f.sample=f.step
 func contact(f):
-	return CONTACT.get(f.lock,0.0)/(SPEED[f.id] if f.lock in [7,8] else 1.0)
+	return hit_time(f.id,f.lock)
 func resolve(i):
 	var a=fighters[i]
 	var b=fighters[1-i]

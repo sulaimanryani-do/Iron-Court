@@ -37,12 +37,14 @@ La lanza persa tiene el mayor alcance. La espada larga inglesa causa más daño 
 
 | Guerrero | Arma | Alcance | Daño rápido | Daño fuerte |
 | --- | --- | ---: | ---: | ---: |
-| Roma | Gladio | 1,91 m | 16 | 28 |
-| Vikingos | Hacha danesa | 2,10 m | 17 | 33 |
-| Persia | Lanza | 2,45 m | 13 | 26 |
-| Inglaterra | Espada larga | 2,33 m | 16 | 34 |
-| Arabia | Sable | 2,05 m | 14 | 27 |
-| Bizancio | Maza de púas | 1,96 m | 15 | 32 |
+| [Roma](weapons/0.jpg) | Gladio | 1,91 m | 16 | 28 |
+| [Vikingos](weapons/1.jpg) | Hacha danesa | 2,10 m | 17 | 33 |
+| [Persia](weapons/2.jpg) | Lanza | 2,45 m | 13 | 26 |
+| [Inglaterra](weapons/3.jpg) | Espada larga | 2,33 m | 16 | 34 |
+| [Arabia](weapons/4.jpg) | Sable | 2,05 m | 14 | 27 |
+| [Bizancio](weapons/5.jpg) | Maza de púas | 1,96 m | 15 | 32 |
+
+Abre **Armería** para comparar el ataque rápido y el fuerte. También puedes pulsar el nombre de cada guerrero en la tabla para ver una captura. El alcance se mide en metros. La marca verde de la línea de tiempo indica el instante del impacto. Después viene la recuperación antes de poder actuar otra vez.
 
 ## Cómo darle la vuelta al combate
 

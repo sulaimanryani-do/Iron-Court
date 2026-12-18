@@ -37,12 +37,14 @@ The Persian spear has the longest reach. The English longsword lands the heavies
 
 | Warrior | Weapon | Reach | Light damage | Heavy damage |
 | --- | --- | ---: | ---: | ---: |
-| Roman | Gladius | 1.91 m | 16 | 28 |
-| Norse | Dane axe | 2.10 m | 17 | 33 |
-| Persian | Spear | 2.45 m | 13 | 26 |
-| English | Longsword | 2.33 m | 16 | 34 |
-| Arab | Sabre | 2.05 m | 14 | 27 |
-| Byzantine | Morning star | 1.96 m | 15 | 32 |
+| [Roman](docs/weapons/0.jpg) | Gladius | 1.91 m | 16 | 28 |
+| [Norse](docs/weapons/1.jpg) | Dane axe | 2.10 m | 17 | 33 |
+| [Persian](docs/weapons/2.jpg) | Spear | 2.45 m | 13 | 26 |
+| [English](docs/weapons/3.jpg) | Longsword | 2.33 m | 16 | 34 |
+| [Arab](docs/weapons/4.jpg) | Sabre | 2.05 m | 14 | 27 |
+| [Byzantine](docs/weapons/5.jpg) | Morning star | 1.96 m | 15 | 32 |
+
+Open **Armory** to compare quick and heavy attacks. You can also click a warrior in the table for an in-game screenshot. Reach is in meters. The mint mark on the timeline shows when the attack can hit. The remaining time is the recovery before another action.
 
 ## How to turn a fight around
 

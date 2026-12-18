@@ -305,6 +305,37 @@ func zoom():
 	view_all=false
 	if focus:act=0
 	rebuild_motion()
+func weapon_panel():
+	# All numbers use the same weapon and timing functions as the simulation.
+	rect(32,169,378,392,"07111cef")
+	rect(32,169,378,3,GOLD)
+	txt(NAMES[hero].to_upper(),42,182,358,43,30,GOLD,true)
+	txt(trc(Model.CULTURE[hero])+"   /   "+trc(GEAR[hero]),40,226,362,34,19)
+	var reach="%.2f"%Match.REACH[hero]
+	if lang in [2,3,4]:reach=reach.replace(".",",")
+	var defense="Shield guard" if Model.SHIELD[hero] else "Weapon guard"
+	txt(trc("Reach")+"  "+reach+" m     •     "+trc(defense),42,261,358,32,17,"c2d3d9")
+	rect(53,302,336,1,"b49262")
+	for i in 2:
+		var attack=7+i
+		var x=196+99*i
+		var col=GOLD if act==attack else PAPER
+		if act==attack:rect(x,307,94,241,"b27b3740")
+		var title=("Quick" if i==0 else "Heavy") if lang==0 else ("Light" if i==0 else "Strong")
+		txt(title,x,308,94,39,18,GOLD,true)
+		var contact_ms=roundi(1000*Match.hit_time(hero,attack))
+		var duration_ms=roundi(1000*Match.action_duration(hero,attack))
+		var damage=Match.QUICK[hero] if i==0 else Match.HEAVY[hero]
+		var values=[str(damage),str(Match.COST[attack]),str(contact_ms)+" ms",str(duration_ms-contact_ms)+" ms",str(duration_ms)+" ms"]
+		for row in values.size():
+			txt(values[row],x,346+row*40,94,40,18,col)
+	var labels=["Damage","Stamina cost","Time to hit","Recovery","Total time"]
+	for row in labels.size():
+		var lab=txt(labels[row],52,346+row*40,140,40,16,"d0dde2")
+		lab.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT if lang==1 else HORIZONTAL_ALIGNMENT_LEFT
+		rect(52,346+row*40,337,1,"d4c39736")
+	btn(trc("Train")+"   /   "+NAMES[hero].to_upper(),32,573,378,49,setup,true)
+
 func rebuild_motion():
 	clear("Motion")
 	nav("Armory",menu)
@@ -313,17 +344,14 @@ func rebuild_motion():
 	btn("LINEUP",88,79,132,46,show_all,view_all)
 	for i in 6:btn(NAMES[i].to_upper(),234+i*162,79,151,46,open_hero.bind(i),not view_all and hero==i)
 	btn("BODY" if focus else "FACE",1215,79,133,46,zoom,focus)
-	if not view_all:
-		rect(35,235,272,169,"08111bcc")
-		rect(35,235,3,169,GOLD)
-		txt(NAMES[hero].to_upper(),45,248,249,51,30,GOLD,true)
-		txt(trc(Model.CULTURE[hero])+"   /   "+trc(GEAR[hero]),42,303,255,41,17)
-		txt("Signature loadout",43,349,255,36,14,"bbcccb")
-		btn(trc("Train")+"   /   "+NAMES[hero].to_upper(),36,418,271,48,setup,true)
+	if not view_all:weapon_panel()
 	caption=txt("",386,130,668,46,18,GOLD)
 	rect(0,660,1440,150,"09111aff")
 	rect(24,661,1392,6,"4a5358")
 	cursor=rect(24,661,1,6,"fac26a")
+	if not view_all and act in [7,8]:
+		var moment=Match.hit_time(hero,act)/duration()
+		rect(22+1392*moment,656,4,16,"96f4d0")
 	for i in Model.LABELS.size():btn(Model.LABELS[i],25+i*107,685,101,43,select_clip.bind(i),i==act)
 	play_button=btn("RESUME" if stopped else "PAUSE",24,748,128,40,pause)
 	btn(str(rate)+"×",166,748,88,40,change_speed)
@@ -350,6 +378,7 @@ func pause():
 	stopped=not stopped
 	play_button.text="RESUME" if stopped else "PAUSE"
 func duration():
+	if not view_all and act in [7,8]:return Match.action_duration(hero,act)
 	return Model.SECONDS[act]/(1 if view_all else Match.SPEED[hero])
 func scrub(x):
 	if not stopped:pause()
@@ -369,7 +398,10 @@ func animate(d):
 		f.visible=true
 		f.position=Vector3((i-1.5)*1.91 if view_all else 0,0,0)
 		f.rotation.y=PI+heading
-		f.pose(act,time,d)
+		var clip_time=time
+		if not view_all and act in [7,8]:
+			clip_time=time/duration()*Model.SECONDS[act]/Match.SPEED[id]
+		f.pose(act,clip_time,d)
 	if is_instance_valid(cursor):
 		cursor.size.x=1392*fposmod(time/duration(),1.0)
 		caption.text=("%02d / 13     "+trc(Model.LABELS[act]))%(act+1)

@@ -37,12 +37,14 @@ La llança persa té l’abast més llarg. L’espasa llarga anglesa fa més mal
 
 | Guerrer | Arma | Abast | Dany del cop ràpid | Dany del cop fort |
 | --- | --- | ---: | ---: | ---: |
-| Roma | Gladi | 1,91 m | 16 | 28 |
-| Vikings | Destral danesa | 2,10 m | 17 | 33 |
-| Pèrsia | Llança | 2,45 m | 13 | 26 |
-| Anglaterra | Espasa llarga | 2,33 m | 16 | 34 |
-| Aràbia | Sabre | 2,05 m | 14 | 27 |
-| Bizanci | Maça de pues | 1,96 m | 15 | 32 |
+| [Roma](weapons/0.jpg) | Gladi | 1,91 m | 16 | 28 |
+| [Vikings](weapons/1.jpg) | Destral danesa | 2,10 m | 17 | 33 |
+| [Pèrsia](weapons/2.jpg) | Llança | 2,45 m | 13 | 26 |
+| [Anglaterra](weapons/3.jpg) | Espasa llarga | 2,33 m | 16 | 34 |
+| [Aràbia](weapons/4.jpg) | Sabre | 2,05 m | 14 | 27 |
+| [Bizanci](weapons/5.jpg) | Maça de pues | 1,96 m | 15 | 32 |
+
+Obre **Armeria** per comparar el cop ràpid i el fort. També pots prémer el nom de cada guerrer de la taula per veure’n una captura. L’abast es mesura en metres. La marca verda de la línia de temps indica el moment de l’impacte. Després ve la recuperació abans de poder tornar a actuar.
 
 ## Com capgirar un combat
 
