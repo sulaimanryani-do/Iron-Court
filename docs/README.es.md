@@ -1,6 +1,6 @@
 <div align="center">
 
-[English](../README.md)　·　**Español**　·　[Nederlands](README.nl.md)　·　[العربية](README.ar.md)
+[English](../README.md)　·　**Español**　·　[Català](README.ca.md)　·　[العربية](README.ar.md)
 
 <img src="../game/branding/iron-court.png" width="100" alt="Iron Court">
 
@@ -10,9 +10,13 @@
 
 ### [Descargar Iron Court para Windows x64](https://github.com/sulaimanryani-do/Iron-Court/releases/latest/download/Iron-Court.exe)
 
-Un solo archivo · Sin instalación ni registro · Versión de prueba V12
+Un solo archivo · Sin instalación ni registro · Versión de prueba V13
 
-![Los seis guerreros de Iron Court](home.png)
+### [▶ Tráiler de 39 segundos](https://github.com/sulaimanryani-do/Iron-Court/releases/download/v0.13.0/Iron-Court-Trailer.mp4) · [Póster del juego](poster-in-engine.png)
+
+<a href="https://github.com/sulaimanryani-do/Iron-Court/releases/download/v0.13.0/Iron-Court-Trailer.mp4"><img width="66%" src="trailer-preview.gif" alt="Avance del combate con una parada y una rotura de guardia"></a> <a href="poster-in-engine.png"><img width="24.8%" src="poster-in-engine.png" alt="Póster con los seis modelos de la partida"></a>
+
+[Descargar el tráiler con sonido](https://github.com/sulaimanryani-do/Iron-Court/releases/download/v0.13.0/Iron-Court-Trailer.mp4) · MP4 · 51 MB
 
 </div>
 
@@ -20,14 +24,37 @@ Elige uno de los seis guerreros y sobrevive a la ronda. En **Todos contra todos*
 
 ## Jugar con amigos
 
-1. Abre **Iron-Court.exe** y elige un apodo. Todos debéis ver **V12** en la esquina superior derecha.
+1. Abre **Iron-Court.exe** y elige un apodo. Todos debéis ver **V13** en la esquina superior derecha.
 2. El anfitrión elige **Jugar → Crear sala → Copiar código** y envía el código por privado.
 3. Los demás eligen **Jugar → Entrar con código** y escriben los ocho caracteres. Se admiten minúsculas y se puede omitir el guion.
 4. Elige un guerrero disponible o deja que el anfitrión active el sorteo. El anfitrión selecciona la arena y los equipos y pulsa **Iniciar partida**.
 
 Para practicar sin conexión, elige **Jugar → Jugar con bots**. Los bots se adaptan si repites el golpe rápido. Pueden bloquear, parar o esquivar. Una patada rompe la guardia y deja tiempo para atacar.
 
+## Elige tu arma
+
+La lanza persa tiene el mayor alcance. La espada larga inglesa causa más daño con un golpe fuerte, pero su lentitud deja tiempo para contraatacar. Cada guerrero solo puede elegirse una vez. En equipos, los aliados no se hacen daño.
+
+| Guerrero | Arma | Alcance | Daño rápido | Daño fuerte |
+| --- | --- | ---: | ---: | ---: |
+| Roma | Gladio | 1,91 m | 16 | 28 |
+| Vikingos | Hacha danesa | 2,10 m | 17 | 33 |
+| Persia | Lanza | 2,45 m | 13 | 26 |
+| Inglaterra | Espada larga | 2,33 m | 16 | 34 |
+| Arabia | Sable | 2,05 m | 14 | 27 |
+| Bizancio | Maza de púas | 1,96 m | 15 | 32 |
+
+## Cómo darle la vuelta al combate
+
+- **Anticipa el golpe.** Si activas la defensa entre 33 y 217 ms antes del impacto, haces una parada perfecta. Recuperas el coste de la defensa y ganas 5 puntos de aguante. Un bloqueo normal consume aguante.
+- **Rompe la guardia.** Una patada contra un enemigo que se está cubriendo te deja 0,85 segundos para atacar. Una esquiva precisa o un salto bien calculado sobre una patada te devuelven 5 puntos de aguante.
+- **Remata el duelo.** Quien elimina al rival recupera 20 puntos de salud. La salud y el aguante nunca superan los 100 puntos. Si caes, puedes seguir la partida como espectador.
+
+![Los seis guerreros de Iron Court](home.png)
+
 ## Una distribución nueva en cada ronda
+
+Las seis arenas son Patio del Sol, Fortaleza helada, Puerta del Pavo Real, Torre del León, Zoco de Palmeras y Pórtico dorado. El anfitrión puede repetir la misma arena con una distribución inicial diferente.
 
 Elige una de las seis arenas. En cada ronda el anfitrión genera las posiciones iniciales y el diseño del suelo. Todos empiezan a la misma distancia del centro. El aguante se recupera al descansar en cualquier punto de la arena.
 
@@ -47,6 +74,10 @@ Elige una de las seis arenas. En cada ronda el anfitrión genera las posiciones 
 | Modo de micrófono / pulsar para hablar | M / mantén V |
 
 El micrófono empieza apagado. En **Ajustes** puedes reasignar las teclas de combate y regular el volumen general, la música, los efectos, las frases y el chat de voz. La interfaz está disponible en inglés, árabe, español, francés, catalán y chino.
+
+## Jugar en grupo
+
+Puedes escribir en el chat o usar seis frases de voz con subtítulos traducidos. El chat de la sala se borra al empezar la partida. Elige entre micrófono apagado, pulsar para hablar y micrófono abierto. Solo ves tus barras de salud y aguante. Al final se muestran los ganadores, las bajas y el daño.
 
 ## Conexión
 

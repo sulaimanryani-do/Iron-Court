@@ -1,4 +1,4 @@
-[English](../README.md) · [Español](README.es.md) · [Nederlands](README.nl.md) · [العربية](README.ar.md)
+[English](../README.md) · [Español](README.es.md) · [Català](README.ca.md) · [العربية](README.ar.md)
 
 # Building Iron Court with Codex
 
@@ -14,7 +14,7 @@ The requests below are condensed descriptions of the development conversation. C
 | The host moved smoothly while guests stuttered. | [Guest prediction](../game/net_motion.gd) starts local movement and reconciles it with host snapshots. [Local discovery](../game/local_path.gd) can switch gameplay to direct UDP. | Run the delayed-input test. In the 200 ms round-trip case the local attack appeared on frame 160 and was confirmed on frame 177. |
 | A fence post obscured the lineup when switching arenas. | The [lobby camera](../game/game.gd) moves inside the barrier. Combat boundaries stay in place. | Compare [Frosthold](frosthold.png) and [Palm Souk](palm-souk.png). |
 | Random warriors alone did not generate a new board. | The host shares a round seed. The [simulation](../game/battle.gd) changes each player's starting position. The [arena](../game/arena.gd) uses the same seed to build its floor. | Compare [one setup](layout-a.png) with [another](layout-b.png). The multiplayer test checks matching layouts. |
-| Repeated light attacks beat the bots too easily. | [Bot decisions](../game/tactics.gd) use visible wind-ups, reaction delays, stamina, recent attacks and weapon range. A raised guard is vulnerable to kicks. | In [240 simulated duels](../game/duel_tests.gd) the repeated-click driver won 41 of 120. A driver mixing attacks, parries and kicks won 99 against the same seeds. These are scripted tests, not human win rates. |
+| Repeated light attacks beat the bots too easily. | [Bot decisions](../game/tactics.gd) use visible wind-ups, reaction delays, stamina, recent attacks and weapon range. A raised guard is vulnerable to kicks. | In [240 simulated duels](../game/duel_tests.gd) the repeated-click driver won 38 of 120. A driver mixing attacks, parries and kicks won 105 against the same seeds. These are scripted tests, not human win rates. |
 
 Godot 4.7.2 runs the game and renders the 3D models. Piper generated voice lines offline. Git records the changes and release tags. The [in-engine poster](poster-in-engine.png) uses the playable models. The [illustrated poster](poster.png) is an AI-generated interpretation of the lineup.
 
@@ -31,7 +31,7 @@ The host’s game process is the match endpoint. No separate HTTP service is req
 {"round":1,"side":-1,"winners":[0]}
 ```
 
-A guest test exposed a number conversion error when JSON decoded seat IDs. Comparing seat values individually fixed all five guest failures. The V12 checks passed on six local instances and on six instances on one computer connected through a public relay. This does not measure reliability between countries. The host must stay online. Use private invitations with trusted friends, and avoid sending sensitive data.
+A guest test exposed a number conversion error when JSON decoded seat IDs. Comparing seat values individually fixed all five guest failures. The V13 checks passed on six local instances and on six instances on one computer connected through a public relay. This does not measure reliability between countries. The host must stay online. Use private invitations with trusted friends, and avoid sending sensitive data.
 
 ## Reproduce the checks
 
@@ -54,6 +54,8 @@ godot --headless --path game --script res://match_tests.gd -- --relay-check --si
 godot --headless --path game --script res://transport_test.gd -- --probe --remote
 godot --headless --path game --script res://transport_test.gd -- --probe --lan
 ```
+
+A perfect parry refunds the guard cost and grants five stamina. A precisely timed dodge or jump can return five stamina once per defense. The attacker who eliminates a rival regains up to 20 health. [Combat tests](../game/checks.gd) exercise resource caps and reject duplicate rewards. [Multiplayer checks](../game/duel_tests.gd) verify that healing and the fallen pose replicate to the other seats.
 
 The [source emblem](../game/branding/helm.svg) supplies the seven Windows icon sizes and the [startup image](../game/branding/splash.png). Rebuild them with [branding.gd](branding.gd) in a graphical Godot session.
 
