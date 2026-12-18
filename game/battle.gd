@@ -183,6 +183,7 @@ func leave(slot):
 		roster[i].connected=false
 		fighters[i].hp=0
 		fighters[i].motion=11
+		fighters[i].sample=0.0
 		if state!="result":check_win()
 func reset_room():
 	state="lobby"
@@ -201,6 +202,9 @@ func check_win():
 	timer=0
 	for f in fighters:
 		if f.hp>0:f.motion=12
+		elif f.motion!=11:
+			f.motion=11
+			f.sample=0.0
 	return true
 func bot_move(i,d):
 	fighters[i].brain.decide(self,i,d)
@@ -227,7 +231,7 @@ func tick(d):
 		if f.hp<=0:
 			f.defeat+=d
 			f.motion=11
-			f.sample=minf(1.37,f.defeat*1.633)/SPEED[f.id]
+			f.sample=minf(1.35,f.defeat)/SPEED[f.id]
 			continue
 		focus(i)
 		if roster[i].bot:bot_move(i,d)

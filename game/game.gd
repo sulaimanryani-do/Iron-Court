@@ -196,7 +196,7 @@ func menu():
 	ribbon(196,99,172)
 	ribbon(1072,99,172)
 	txt("I R O N   C O U R T",332,37,776,117,63,GOLD,true)
-	txt("V12",1347,20,66,34,16,"c3a97a")
+	txt("V13",1347,20,66,34,16,"c3a97a")
 	for i in 6:
 		txt(Model.CULTURE[i],40+i*227,606,224,54,23,GOLD,true)
 		hotspot(40+i*227,162,224,488,open_hero.bind(i),trc(GEAR[i]))
@@ -639,7 +639,9 @@ func refresh_room():
 		if page!="Entry":start_intro()
 	elif current.state=="fight":
 		if page!="Match":start_round()
-	elif current.state=="result" and page!="Result":result()
+	elif current.state=="result" and page!="Result":
+		# The winner is already authoritative. Let the final fall finish on screen.
+		if page!="Match" or current.timer>=1.55:result()
 	need_draw=false
 
 func start_intro():
@@ -756,6 +758,7 @@ func start_round():
 	last_hit=0
 	action_code=0
 	watch=me()
+	hp_gain=0
 	leave_open=false
 	hp=[]
 	hp_tags=[]
@@ -819,10 +822,14 @@ func draw_battle(d):
 		var f=lineup_state[i]
 		var body=faces[f.id]
 		var rate=58.0 if room.role=="guest" and i==own else 24.0
-		body.position=body.position.lerp(vec(f.p),1-exp(-d*rate))
+		var sample=f.sample
+		var pos=f.p
+		if f.hp<=0:
+			if current.state=="result":sample=maxf(sample,current.timer/Match.SPEED[f.id])
+			pos=pos.lerp(pos.limit_length(6.78),smoothstep(0.0,0.87,sample))
+		body.position=body.position.lerp(vec(pos),1-exp(-d*rate))
 		body.rotation.y=lerp_angle(body.rotation.y,atan2(-f.face.x,-f.face.y),1-exp(-21*d))
-		body.pose(f.motion,f.sample,d)
-		if f.hp<=0:body.position.y=-0.122
+		body.pose(f.motion,sample,d)
 		if hp_last[i]>f.hp and not recording:radio.say(f.id,6+randi()%2)
 		hp_last[i]=f.hp
 	face_stats.hp=person.hp
@@ -846,7 +853,11 @@ func draw_battle(d):
 		var target=current.fighters[t]
 		if target.motion in [7,8,9] and target.sample<Model.SECONDS[target.motion]*0.49/Match.SPEED[target.id]:
 			status_line.text=trc("Incoming")+"    /    "+trc(Model.LABELS[target.motion])
+	if person.hp>previous_hp:hp_gain=int(person.hp-previous_hp)
+	elif person.note!="ELIMINATION":hp_gain=0
 	playnote.text=trc(person.note) if person.note_time>0 else ""
+	if person.note_time>0 and person.note=="PARRY":playnote.text+="  +5"
+	if person.note_time>0 and person.note=="ELIMINATION" and hp_gain>0:playnote.text+="  +"+str(hp_gain)
 	caption_chat.visible=writing or Time.get_ticks_msec()*0.001-last_talk<7.0
 	match_hint.text=(("● " if radio.active else "")+trc(MIC[radio.mode]) if own==watch else key_name(11)+"   /   Switch spectator") + ("      •      %d ms"%room.ping if room.role=="guest" else "")
 	if room.reconnecting():match_hint.text=trc("Reconnecting…")
@@ -860,6 +871,7 @@ func draw_battle(d):
 	last_hit=current.event
 	flash_time=maxf(0,flash_time-d)
 	flash.color=Color(1,0.07,0.05,flash_time)
+var hp_gain=0
 func result():
 	writing=false
 	hot_menu=false
@@ -1112,9 +1124,9 @@ func guide():
 		["Teams","1 v 5     /     2 v 4     /     3 v 3     /     2 v 2 v 2      •      "+trc("No friendly fire")],
 		["Movement",motion_hint()+"      •      "+trc("Leap")+"   "+key_name(10)+"      •      "+trc("Target / Watch")+"   "+key_name(11)],
 		["Challenge",trc("Quick")+"   "+key_name(4)+"    /    "+trc("Heavy")+"   "+key_name(5)+"    /    "+trc("Kick")+"   "+key_name(9)+"    •    "+trc("A kick breaks guard")],
-		["Guard",trc("Parry")+"   "+key_name(6)+" / "+key_name(7)+"   33–217 ms      •      "+trc("Dodge")+"   "+key_name(8)],
+		["Guard",trc("Parry")+"   "+key_name(6)+" / "+key_name(7)+"   33–217 ms      •      "+trc("Dodge")+"   "+key_name(8)+"      •      "+trc("Perfect timing +5 stamina")],
 		["Chat","Enter      •      Y   "+trc("Calls")+"      •      M   "+trc("Microphone")+"    /    "+trc("Hold V")+"    /    "+trc("Open mic")+"    /    "+trc("Mic off")],
-		["Victory",trc("Last fighter standing wins")+"   /   "+trc("Last team standing wins")]]
+		["Victory",trc("Last fighter standing wins")+"   /   "+trc("Last team standing wins")+"      •      "+trc("Elimination +20 health")]]
 	for i in data.size():
 		var y=139+i*78
 		txt(data[i][0],77,y,230,54,22,GOLD,true)
@@ -1194,6 +1206,7 @@ func game_check():
 		resume_game()
 		for f in current.fighters.slice(1):f.hp=0
 		current.check_win()
+		current.timer=1.6
 		refresh_room()
 		rematch()
 		refresh_room()
@@ -1301,6 +1314,7 @@ func preview():
 		resume_game()
 		for i in range(1,6):current.fighters[i].hp=0
 		current.check_win()
+		current.timer=1.6
 		refresh_room()
 		await photograph("Result")
 		current.teams=false

@@ -6,6 +6,20 @@ func _initialize():
 func go():
     var failed=0
     var names="abcdefgh23456789"
+    # A relay stall must not suppress a new action after 400 ms of silence.
+    var isolated=Room.new()
+    isolated.sim.add(0,"West",0)
+    isolated.sim.add(1,"East",4)
+    isolated.sim.begin_round(81)
+    isolated.sim.state="fight"
+    isolated.sim.timer=0.0
+    isolated.motion.snapshot(isolated.sim,1)
+    for frame in 53:
+        isolated.motion.input(isolated.sim,Vector2.ZERO,false,7 if frame==52 else 0,true)
+        isolated.motion.advance(1.0/60)
+    if isolated.motion.view(isolated.sim)[1].motion!=7:failed+=1
+    for frame in 96:isolated.motion.input(isolated.sim,Vector2.ZERO,false,0,true)
+    if isolated.motion.history.size()>72:failed+=1
     for j in 128:
         var key=Room.Link.new_key()
         if Room.Link.clean(Room.Link.pretty(key).to_lower())!=key:failed+=1

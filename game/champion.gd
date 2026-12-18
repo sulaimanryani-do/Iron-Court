@@ -450,17 +450,55 @@ func drape():
 	var mat=mantle.material_override.duplicate()
 	mat.set_shader_parameter("is_cape",true)
 	mantle.material_override=mat
-const LABELS=["Idle","Walk","Run","Sidestep","Leap","Dodge","Guard","Quick","Heavy","Kick","Recoil","Kneel","Victory"]
+const LABELS=["Idle","Walk","Run","Sidestep","Leap","Dodge","Guard","Quick","Heavy","Kick","Recoil","Fall","Victory"]
 const SECONDS=[3.6,1.02,0.68,1.39,1.48,1.28,1.94,1.09,1.59,1.24,1.14,2.52,2.86]
 
 func pulse(p,a,b,c,d):
 	return smoothstep(a,b,p)*(1.0-smoothstep(c,d,p))
+
+func fall_back(t:float,ease:float):
+	# Stagger, buckle at the knees, land on the back, then settle the limbs.
+	var drop=smoothstep(0.13,0.84,t)
+	var brace=pulse(t,0.05,0.29,0.34,0.83)
+	var impact=pulse(t,0.82,0.904,0.91,1.08)
+	var settle=smoothstep(0.65,1.17,t)
+	var pitch=drop*1.57+0.12*brace-0.037*impact
+	var level=lerpf(0.91,0.168,drop)-0.073*brace+0.035*impact
+	pelvis.position=pelvis.position.lerp(Vector3(0.048*drop,level,0.17*drop),ease)
+	rot(pelvis,Vector3(pitch,0.069*drop,0),ease)
+	rot(chest,Vector3(0.135*brace-0.055*drop,-0.064*(1.0-drop),0.065*drop),ease)
+	rot(skull,Vector3(-0.19*brace+0.16*settle,0.46*settle,-0.06*drop),ease)
+	for i in 2:
+		var side=1.0 if i==0 else -1.0
+		var spread=0.16+0.08*i
+		var reach=lerpf(-0.103*side,0.84-0.055*i,smoothstep(0.26+0.054*i,0.96+0.08*i,t))
+		var y=maxf(0.03,level-0.105)
+		var knee=2.0*acos(clampf(Vector2(reach,y).length()/0.872,0.06,1.0))
+		var thigh=atan2(reach,y)+0.5*knee
+		rot(hips[i],Vector3(thigh-pitch,-side*spread*drop,0.085*side*(1.0-drop)),ease)
+		rot(knees[i],Vector3(-knee,0,0),ease)
+		rot(feet[i],Vector3(1.34*settle-thigh+knee,0,0.24*side*drop),ease)
+		for j in 4:
+			rot(skirts[i*4+j],Vector3(0.1+maxf(thigh-pitch,0)*0.55*(1.0-j*0.22),0,0),ease)
+		var open=0.29+0.59*brace+(0.52-0.16*i)*drop
+		rot(shoulders[i],Vector3(0.08+0.26*brace-0.19*drop,0.01,side*open),ease)
+		rot(elbows[i],Vector3(0.61-0.54*settle+0.14*i,0,0),ease)
+		var arm=chest.basis*shoulders[i].basis*elbows[i].basis
+		var item=Basis.from_euler(Vector3(0,0,-0.93 if i==0 else 0.26))
+		if i==0 and kind==2:item=Basis.from_euler(Vector3(0,0,-0.36))
+		wrists[i].quaternion=wrists[i].quaternion.slerp((arm.inverse()*item).orthonormalized().get_rotation_quaternion(),ease)
+	rot(cape,Vector3(0.2*drop,0,0.04),ease)
+	mantle.material_override.set_shader_parameter("gust",Vector2(0,0))
 
 func pose(index:int,t:float,delta:float=1.0):
 	var speed=[1.0,0.922,1.073,0.893,1.098,0.94][kind]*speed_scale
 	var phase=fposmod(t*speed/SECONDS[index],1.0)
 	var beat=phase*TAU
 	var ease=1.0-exp(-delta*22)
+	if index==11:
+		fall_back(clampf(t*speed,0.0,1.35),ease)
+		return
+	pelvis.quaternion=pelvis.quaternion.slerp(Quaternion.IDENTITY,ease)
 	var stride=1.0 if index in [1,2,3] else 0.0
 	var run=1.0 if index==2 else 0.0
 	var side=1.0 if index==3 else 0.0
@@ -478,19 +516,18 @@ func pose(index:int,t:float,delta:float=1.0):
 	var kick=pulse(phase,0.06,0.344,0.606,0.871) if index==9 else 0.0
 	var stretch=pulse(phase,0.308,0.457,0.522,0.686) if index==9 else 0.0
 	var react=pulse(phase,0.055,0.19,0.205,0.907) if index==10 else 0.0
-	var kneel=pulse(phase,0.06,0.352,0.66,1) if index==11 else 0.0
 	var win=pulse(phase,0.093,0.316,0.695,0.966) if index==12 else 0.0
 	var breath=sin(t*2.88+kind)*0.008
 	var wave=sin(beat)*stride
 	var bounce=(0.026+0.036*run)*cos(beat*2.0)*stride
 	var sway=wave*0.046+0.248*slip-0.109*kick+side*0.165*sin(beat)
-	var low=0.908+breath+bounce*0.54-0.13*bend-0.134*slip-0.06*guard-0.096*wind-0.057*flash-0.296*kneel-0.061*react-0.07*side-0.045*run
+	var low=0.908+breath+bounce*0.54-0.13*bend-0.134*slip-0.06*guard-0.096*wind-0.057*flash-0.061*react-0.07*side-0.045*run
 	var push=0.114*wind-0.194*flash+0.095*react
 	pelvis.position=pelvis.position.lerp(Vector3(sway,low+height,push),ease)
-	var lean=0.05+0.139*stride+0.211*run+0.286*bend+0.174*slip+0.155*guard+0.226*flash-0.14*wind-0.243*kick-0.412*react+0.32*kneel-0.13*win
+	var lean=0.05+0.139*stride+0.211*run+0.286*bend+0.174*slip+0.155*guard+0.226*flash-0.14*wind-0.243*kick-0.412*react-0.13*win
 	var twist=-0.08+0.193*wave-0.72*wind+0.888*flash-0.31*cover+0.192*blade_guard+0.23*leap+0.3*kick-0.286*react
 	rot(chest,Vector3(-lean,twist,0.061*wave-0.299*slip+0.17*kick),ease)
-	rot(skull,Vector3(lean*0.54+breath*1.7-0.367*kneel+0.128*win,-twist*0.67+sin(t*1.8)*0.046,-0.032*wave),ease)
+	rot(skull,Vector3(lean*0.54+breath*1.7+0.128*win,-twist*0.67+sin(t*1.8)*0.046,-0.032*wave),ease)
 	for i in 2:
 		var s=1.0 if i==0 else -1.0
 		var cycle=fposmod(phase+0.5*i,1.0)
@@ -499,7 +536,7 @@ func pose(index:int,t:float,delta:float=1.0):
 		var z=0.114*s*(1.0-stride)+(track-0.5)*stride*(0.548+0.327*run)*(1.0-side)
 		var x=s*0.055-sway+side*(track-0.5)*0.318
 		var y=0.098-low+(0.102+0.19*run)*lift*stride
-		z+=s*0.173*flash-push+leap*(0.277*s+0.008)+s*0.236*kneel
+		z+=s*0.173*flash-push+leap*(0.277*s+0.008)
 		x+=slip*(0.343 if i==0 else 0.028)
 		y+=leap*(0.244-0.105*s)
 		if i==0:
@@ -550,11 +587,11 @@ func pose(index:int,t:float,delta:float=1.0):
 		var grip=chest.basis*shoulders[i].basis*elbows[i].basis
 		var pitch=-2.27-0.146*wave+0.22*stride+1.872*wind+0.531*flash+1.848*guard+1.984*win
 		if now_kit==2:
-			pitch=-0.129-1.024*stride-1.28*flash-0.66*leap-0.468*kneel
+			pitch=-0.129-1.024*stride-1.28*flash-0.66*leap
 		elif now_kit==4:
-			pitch+=0.26+0.098*kneel
+			pitch+=0.26
 		elif now_kit==3:
-			pitch+=0.21+0.138*kneel
+			pitch+=0.21
 		var aim=Basis.from_euler(Vector3(pitch,0.49*flash-0.262*wind,-0.10+0.424*flash-0.274*wind))
 		if now_kit==1:
 			aim=aim*Basis(Vector3.UP,0.44)
@@ -564,7 +601,7 @@ func pose(index:int,t:float,delta:float=1.0):
 		if i==1:
 			aim=Basis.from_euler(Vector3(0.066+0.103*stride,-0.29+0.283*guard-0.44*flash,0.121*wave))
 		wrists[i].quaternion=wrists[i].quaternion.slerp((grip.inverse()*aim).orthonormalized().get_rotation_quaternion(),ease)
-	rot(cape,Vector3(-0.114-0.096*stride-0.244*run-0.205*leap-0.252*kneel+0.009*sin(t*2.7),twist*-0.167,0.055*wave+0.117*slip),minf(ease,1.0-exp(-delta*11)))
+	rot(cape,Vector3(-0.114-0.096*stride-0.244*run-0.205*leap+0.009*sin(t*2.7),twist*-0.167,0.055*wave+0.117*slip),minf(ease,1.0-exp(-delta*11)))
 	mantle.material_override.set_shader_parameter("gust",Vector2(t,0.14+stride*0.46+run*0.21+leap*0.5))
 
 func rot(j:Node3D,angles:Vector3,w:float):

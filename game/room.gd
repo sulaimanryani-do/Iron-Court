@@ -2,7 +2,7 @@ extends RefCounted
 ## Game host owns simulation. The optional loopback listener is for tests only.
 const Battle=preload("res://battle.gd")
 const Link=preload("res://routes.gd")
-const PROTOCOL=9
+const PROTOCOL=10
 var confirmed_result={}
 var motion=preload("res://net_motion.gd").new()
 var local_path
@@ -75,7 +75,7 @@ func join(phrase,tag,skin,test_only=false):
 		client=socket()
 		if client.connect_to_url("ws://127.0.0.1:"+bits[0].trim_prefix("loop-")+"/court")!=OK:return "Could not connect to room"
 		return ""
-	if code.begins_with("ic4-") or code.begins_with("ic5-"):return "Old invite. Everyone needs V12."
+	if code.begins_with("ic4-") or code.begins_with("ic5-"):return "Old invite. Everyone needs V13."
 	passcode=Link.clean(phrase)
 	if not passcode:return "Enter the 8-character code."
 	code=Link.pretty(passcode)

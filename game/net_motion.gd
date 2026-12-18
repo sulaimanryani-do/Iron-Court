@@ -2,7 +2,8 @@ extends RefCounted
 ## Guest presentation only. The authoritative Battle still decides contact,
 ## health, knockback, targets and the result. Histories reset on each round.
 const DT=1.0/60.0
-const MAX_HISTORY=24
+# Cover brief relay stalls without previewing unconfirmed input indefinitely.
+const MAX_HISTORY=72
 const LAG=0.075
 var history=[]
 var buffer=[]

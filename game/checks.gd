@@ -21,6 +21,49 @@ func exchange(a,t,b):
 	d.resolve(1)
 	return d
 func _initialize():
+	for kind in [6,5,4]:
+		var sim=Match.new()
+		sim.begin(0,1)
+		var a=sim.fighters[1]
+		var b=sim.fighters[0]
+		a.p=Vector2(0,-0.65)
+		b.p=Vector2(0,0.65)
+		b.energy=50
+		sim.start(a,9 if kind==4 else 7)
+		sim.start(b,kind)
+		b.age={6:0.11,5:0.2,4:0.38}[kind]
+		sim.strike(a,b,1)
+		var expected=55 if kind==6 else 55-sim.COST[kind]
+		check(b.energy==expected and b.hp==100,"timing reward "+str(kind))
+		sim.start(a,9 if kind==4 else 7)
+		sim.strike(a,b,1)
+		check(b.energy==expected,"one bonus per defense")
+		sim.start(b,kind)
+		b.age=0.2
+		a.p=Vector2(0,-4)
+		sim.start(a,7)
+		var old=b.energy
+		sim.strike(a,b,1)
+		check(b.energy==old,"no reward outside weapon range")
+	check(exchange(6,0.12,8).fighters[0].energy==100,"stamina cap")
+	check(exchange(6,0.26,7).fighters[0].energy==74,"ordinary guard gets no bonus")
+	check(exchange(5,0.11,7).fighters[0].energy==77,"ordinary dodge gets no bonus")
+	for hp in [45,89,100]:
+		var duel=Match.new()
+		duel.begin(0,1)
+		var a=duel.fighters[0]
+		var b=duel.fighters[1]
+		a.p=Vector2(0,0.65)
+		b.p=Vector2(0,-0.65)
+		a.hp=hp
+		duel.start(a,7)
+		duel.strike(a,b,0)
+		check(a.hp==hp,"no heal on ordinary damage")
+		b.hp=1
+		duel.strike(a,b,0)
+		check(a.hp==mini(100,hp+20) and b.motion==11,"heal on elimination")
+		duel.strike(a,b,0)
+		check(a.hp==mini(100,hp+20),"no second heal on eliminated opponents")
 	for t in [0.032,0.033,0.115,0.217,0.218,0.41]:
 		var d=exchange(6,t,7)
 		check((d.parries==1)==(t>=0.033 and t<=0.217),"parry window at "+str(t))

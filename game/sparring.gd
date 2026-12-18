@@ -7,6 +7,8 @@ const EVADE_START=0.067
 const EVADE_END=0.333
 const BUFFER=0.132
 const KICK_OPEN=0.85
+const TIMING_BONUS=5
+const FINISH_HEAL=20
 const SPEED=[1.0,0.922,1.073,0.893,1.098,0.94]
 const REACH=[1.91,2.1,2.45,2.33,2.05,1.96]
 const QUICK=[16,17,13,16,14,15]
@@ -55,6 +57,7 @@ func queue(i,code):
 	f.input=code
 	f.grace=BUFFER
 func start(f,code,direction=Vector2.ZERO):
+	f.rewarded=false
 	f.lock=code
 	f.age=0.0
 	f.duration=LENGTH[code]/(SPEED[f.id] if code in [7,8] else 1.0)
@@ -147,24 +150,31 @@ func resolve(i):
 	var a=fighters[i]
 	var b=fighters[1-i]
 	strike(a,b,i)
+func timed_defense(b,refund=0):
+	if b.get("rewarded",false):return
+	b.rewarded=true
+	b.energy=minf(100,b.energy+refund+TIMING_BONUS)
 func strike(a,b,i):
+	if a.hp<=0 or b.hp<=0:return
 	var diff=b.p-a.p
 	var r=1.611 if a.lock==9 else REACH[a.id]
+	if diff.length()>r or diff.normalized().dot(a.face)<0.37:
+		if i==0:feedback("OUT OF RANGE")
+		return
 	if (b.lock==5 and b.age>=EVADE_START and b.age<=EVADE_END) or (a.lock==9 and b.lock==4 and b.age>0.224 and b.age<0.548):
+		if (b.lock==5 and absf(b.age-0.20)<=0.06) or (b.lock==4 and absf(b.age-0.386)<=0.06):
+			timed_defense(b)
 		if i==1:
 			evades+=1
 			feedback("DODGE   +1")
 		else:feedback("EVADED")
-		return
-	if diff.length()>r or diff.normalized().dot(a.face)<0.37:
-		if i==0:feedback("OUT OF RANGE")
 		return
 	if b.lock==6 and a.lock!=9:
 		if b.age>=PARRY_START and b.age<=PARRY_END:
 			start(a,10)
 			a.duration=0.689
 			a.push=-a.face*3.87
-			b.energy=minf(100,b.energy+16)
+			timed_defense(b,COST[6])
 			b.duration=b.age+0.078
 			if i==1:parries+=1
 			feedback(("PARRY    %d ms"%int(b.age*1000)) if i==1 else "COUNTERED")
@@ -189,8 +199,13 @@ func strike(a,b,i):
 	b.push=a.face*(5.68 if a.lock==9 else 2.92)
 	feedback("GUARD BREAK" if broken else (("KICK" if a.lock==9 else "HIT")+"   +"+str(amount) if i==0 else "HIT TAKEN   −"+str(amount)))
 	if b.hp<=0:
+		a.hp=minf(100,a.hp+FINISH_HEAL)
 		ended=true
 		b.motion=11
+		b.sample=0.0
+		b.lock=11
+		b.velocity=Vector2.ZERO
+		b.push=Vector2.ZERO
 		a.motion=12
 		feedback("ROUND WON" if i==0 else "TRY AGAIN")
 		return

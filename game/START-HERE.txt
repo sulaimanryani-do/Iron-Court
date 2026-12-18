@@ -1,12 +1,12 @@
-IRON COURT   •   Windows x64   •   Playtest 12
+IRON COURT   •   Windows x64   •   Playtest 13
 
-شغّل Iron-Court.exe بوحدو. شوف V12 فوق على اليمين عند الجميع. استعمل كود جديد.
+شغّل Iron-Court.exe بوحدو. شوف V13 فوق على اليمين عند الجميع. استعمل كود جديد.
 افتح Play ثم Create room. تسنّى حتى يبان رمز من 8 حروف وأرقام. تقدر تصيفطو بزر Copy invite.
 صحابك يدخلو لـ Play ثم Join with code، يكتبو الكود بالحروف الكبيرة أو الصغيرة، بالشرطة أو بلا بيها، ثم Join room.
 اللعبة كتجرب جوج وسطاء وتعاود الاتصال تلقائياً. ملي كتكونو فنفس الشبكة غادي تحاول تدوز الحركة مباشرة بيناتكم. ملي تشوف LAN حدّ مدة الاستجابة راه هاد المسار خدام.
 باش تسمع نداء المعركة اختار المحارب العربي أو الفارس الإنجليزي واضغط Y ثم 6.
 
-Run Iron-Court.exe on Windows x64. No installation or separate data pack is needed. All players should see V12 on the main menu. Use Play, Create room and send the eight-character code privately to friends. Guests choose Play, Join with code and Join room. The hyphen and letter case are optional. The host must stay connected. The lobby needs internet. LAN indicates direct local gameplay traffic. Temporary interruptions trigger automatic retries.
+Run Iron-Court.exe on Windows x64. No installation or separate data pack is needed. All players should see V13 on the main menu. Use Play, Create room and send the eight-character code privately to friends. Guests choose Play, Join with code and Join room. The hyphen and letter case are optional. The host must stay connected. The lobby needs internet. LAN indicates direct local gameplay traffic. Temporary interruptions trigger automatic retries.
 
 من Settings اضغط على Language باش تدور بين الإنجليزية والعربية والإسبانية والفرنسية والكاتالانية والصينية.
 التحكم والصوت واللغة كيتحفظو محلياً. احفظ اسم مستعار.
@@ -41,3 +41,5 @@ Settings ثم اضغط على الزر اللي باغي تبدل. أزرار ا
 
 Spawn points change each round. Stamina recovers naturally between actions anywhere in the arena. Bots react to repeated light attacks. Vary your timing and kick when a guard goes up. Public test relays have no uptime guarantee. M cycles voice modes, V is push-to-talk, Enter opens chat and Y opens translated calls. Voice starts off.
 Engine and voice credits are included. Voices were generated offline using Piper. No extra software is needed.
+
+V13 rewards precise defense. A perfect parry refunds the guard cost and adds 5 stamina. A precisely timed dodge or jump over a kick refunds 5 stamina. Eliminating a rival restores 20 health, up to 100. No points are awarded when a player disconnects.

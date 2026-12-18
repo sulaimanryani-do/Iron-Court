@@ -7,6 +7,30 @@ var actions={"PARRY":0,"BLOCK":0,"DODGE":0}
 func check(ok):
 	if not ok:failures+=1
 func _initialize():
+	var sim=Battle.new()
+	for i in 3:sim.add(i,"p"+str(i),i)
+	sim.begin_round(404)
+	sim.state="fight"
+	var attacker=sim.fighters[0]
+	var victim=sim.fighters[1]
+	var bystander=sim.fighters[2]
+	attacker.hp=48
+	bystander.hp=63
+	victim.hp=1
+	attacker.p=Vector2(0,0.65)
+	victim.p=Vector2(0,-0.65)
+	bystander.p=Vector2(5,0)
+	sim.command(0,Vector2.ZERO,false,7)
+	for n in 110:sim.tick(1.0/60)
+	check(attacker.hp==68 and attacker.kills==1 and bystander.hp==63)
+	check(victim.hp==0 and victim.motion==11 and victim.sample>1.3 and sim.state=="fight")
+	var guest=Battle.new()
+	for i in 3:guest.add(i,"p"+str(i),i)
+	guest.begin_round(404)
+	guest.apply_state(sim.pack_state())
+	check(guest.fighters[0].hp==68 and guest.fighters[1].motion==11)
+	sim.leave(2)
+	check(attacker.hp==68 and attacker.kills==1 and sim.state=="result")
 	for n in 64:
 		var b=Battle.new()
 		for i in 2+n%5:b.add(i,"p"+str(i),i)
